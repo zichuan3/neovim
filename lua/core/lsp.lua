@@ -2,6 +2,8 @@ vim.lsp.enable("lua_ls")
 vim.lsp.enable("clangd")
 vim.lsp.enable("ruff")
 vim.lsp.enable("pyright")
+vim.lsp.enable("ts_ls")
+vim.lsp.enable("eslint-lsp")
 -- Define LSP-related keymaps
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),

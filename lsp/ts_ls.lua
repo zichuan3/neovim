@@ -23,7 +23,7 @@ return {
       },
     },
   },
-  flags = default_flags,
+  filetypes = { 'javascript', 'typescript' },
   on_new_config = function(new_config, _)
     if #vim.lsp.get_clients({ name = "denols" }) > 0 then
       new_config.enabled = false

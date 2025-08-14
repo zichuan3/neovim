@@ -2,7 +2,7 @@ return {
   "saghen/blink.cmp",
   dependencies = { "rafamadriz/friendly-snippets", "folke/lazydev.nvim" },
   event = { "BufReadPost", "BufNewFile" },
-  version = "1.3.*",
+  version = "*",
   opts = {
     appearance = {
       kind_icons = require("core.symbols"),
@@ -87,7 +87,7 @@ return {
         max_height = 20,
         draw = {
           columns = {
-            { "label", "label_description", gap = 1 },
+            { "label",    "label_description", gap = 1 },
             { "kind_icon" },
           },
           treesitter = { "lsp" },
@@ -109,17 +109,13 @@ return {
     keymap = {
       preset = "none",
       ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
-      ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
       ["<C-e>"] = { "hide", "fallback" },
-      ["<CR>"] = { "accept", "fallback" },
       ["<Tab>"] = {
-        "select_next",
-        "snippet_forward",
+        "accept",
         "fallback",
       },
-      ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-      ["<Up>"] = { "select_prev", "fallback" },
-      ["<Down>"] = { "select_next", "fallback" },
+      ["<C-k>"] = { "select_prev", "fallback" },
+      ["<C-j>"] = { "select_next", "fallback" },
       ["<C-d>"] = { "scroll_documentation_down", "fallback" },
       ["<C-u>"] = { "scroll_documentation_up", "fallback" },
     },
