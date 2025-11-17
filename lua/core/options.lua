@@ -42,7 +42,7 @@ local options = {
   -- 显示补全菜单，不自动选中第一个补全项
   completeopt = { "menu", "menuone", "noselect" },
   -- ：允许光标在行首/行尾时，按左/右箭头跳到上一行或下一行
-  whichwrap = "<,>,[,]",
+  whichwrap = "h,l,[,]",
   -- 允许切换缓冲区时不保存当前缓冲区
   hidden = true,
   -- 默认不换行
@@ -92,7 +92,7 @@ for k, v in pairs(options) do
   opt[k] = v
 end
 
-collectgarbage("setpause", 150) -- 默认100，调高可减少GC频率
+collectgarbage("setpause", 150)    -- 默认100，调高可减少GC频率
 collectgarbage("setstepmul", 5000) -- 默认1000，延长触发GC的间隔
 
 require("core.folding")
