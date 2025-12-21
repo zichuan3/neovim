@@ -87,8 +87,8 @@ return {
     },
   },
   {
-    "OXY2DEV/markview.nvim",
-    ft = "markdown" -- 如果你决定延迟加载
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-mini/mini.icons" },
+    opts = {},
   },
 }
-

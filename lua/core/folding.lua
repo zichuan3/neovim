@@ -9,9 +9,9 @@ vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 -- Optimized custom foldtext with correct TS highlighting
 _G.custom_foldtext = function()
-  local start_lnum = vim.v.foldstart          -- 1-based
+  local start_lnum = vim.v.foldstart -- 1-based
   local end_lnum = vim.v.foldend
-  local line_count = end_lnum - start_lnum    -- number of folded lines
+  local line_count = end_lnum - start_lnum -- number of folded lines
 
   local start_line = vim.fn.getline(start_lnum)
   start_line = start_line:gsub("\t", string.rep(" ", vim.o.tabstop))
@@ -23,9 +23,9 @@ _G.custom_foldtext = function()
   -- Process each character
   for i = 1, #start_line do
     local char = start_line:sub(i, i)
-    local captures = vim.treesitter.get_captures_at_pos(0, start_lnum - 1, i - 1)  -- 0-based
+    local captures = vim.treesitter.get_captures_at_pos(0, start_lnum - 1, i - 1) -- 0-based
 
-    local new_hl = "@text"  -- default
+    local new_hl = "@text" -- default
     if #captures > 0 then
       -- Use the HIGHEST priority capture (first in list)
       new_hl = "@" .. captures[1].capture
@@ -58,4 +58,3 @@ vim.opt.foldtext = "v:lua.custom_foldtext()"
 
 -- Optional: toggle fold
 vim.keymap.set("n", "<CR>", "za", { desc = "Toggle fold" })
-

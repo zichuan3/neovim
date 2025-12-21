@@ -27,39 +27,35 @@ vim.api.nvim_create_autocmd("LspAttach", {
       print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
     end, "list_workspace_folders")
     -- Diagnostics
-    nmap(
-      "<leader>ld",function()
+    nmap("<leader>ld", function()
       local enabled = vim.b[buf].diagnostics_enabled
-        if enabled == nil then enabled = true end
-        vim.b[buf].diagnostics_enabled = not enabled
-        vim.diagnostic.config({
-          underline = enabled,
-          virtual_text = enabled,
-          signs = enabled,
-          update_in_insert = enabled,
-        })
-      end,
-      "LSP: Toggle diagnostics display"
-    )
+      if enabled == nil then
+        enabled = true
+      end
+      vim.b[buf].diagnostics_enabled = not enabled
+      vim.diagnostic.config({
+        underline = enabled,
+        virtual_text = enabled,
+        signs = enabled,
+        update_in_insert = enabled,
+      })
+    end, "LSP: Toggle diagnostics display")
 
     -- folding
-   if client and client.supports_method("textDocument/foldingRange") then
+    if client and client.supports_method("textDocument/foldingRange") then
       vim.wo.foldmethod = "expr"
       vim.wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
-    end 
+    end
 
     -- Inlay hint
-   if client and client.supports_method("textDocument/inlayHint") then
+    if client and client.supports_method("textDocument/inlayHint") then
       nmap("<leader>th", function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = buf }))
       end, "Toggle Inlay Hints")
-    end 
+    end
 
     -- Highlight words under cursor
-   if client
-      and client.supports_method("textDocument/documentHighlight")
-      and vim.bo[buf].filetype ~= "bigfile"
-    then
+    if client and client.supports_method("textDocument/documentHighlight") and vim.bo[buf].filetype ~= "bigfile" then
       local hl_group = vim.api.nvim_create_augroup("lsp-hl-" .. buf, { clear = true })
       vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
         buffer = buf,
@@ -71,7 +67,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         group = hl_group,
         callback = vim.lsp.buf.clear_references,
       })
-    end 
+    end
   end,
 })
 
@@ -82,4 +78,3 @@ api.nvim_create_user_command("LspLog", function()
 end, {
   desc = "Opens the Nvim LSP client log.",
 })
-

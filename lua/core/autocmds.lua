@@ -69,7 +69,7 @@ vim.filetype.add({
 })
 
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
-  group = vim.api.nvim_create_augroup("auto_create_dir",{clear = true}),
+  group = vim.api.nvim_create_augroup("auto_create_dir", { clear = true }),
   callback = function(event)
     local filename = event.match
 
@@ -90,4 +90,3 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     vim.fn.mkdir(dir, "p")
   end,
 })
-

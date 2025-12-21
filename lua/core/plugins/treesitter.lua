@@ -6,7 +6,7 @@ return {
   dependencies = { "hiphish/rainbow-delimiters.nvim" },
   event = { "BufReadPost", "BufNewFile" },
   opts = {
-  ignore_installed = { "vim" },
+    ignore_installed = { "vim" },
     incremental_selection = {
       enable = true,
       keymaps = {
