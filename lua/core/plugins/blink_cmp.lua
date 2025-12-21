@@ -4,7 +4,6 @@ return {
   event = { "InsertEnter", "CmdlineEnter" },
   version = "*",
   opts = {
-
     snippets = {
       preset = "default",
     },
@@ -50,7 +49,7 @@ return {
       menu = {
         draw = {
           columns = {
-            { "label", "label_description", gap = 1 },
+            { "label",    "label_description", gap = 1 },
             { "kind_icon" },
           },
           treesitter = { "lsp" },
@@ -71,31 +70,14 @@ return {
     end,
     keymap = {
       preset = "none",
+      ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
+      ["<C-e>"] = { "hide", "fallback" },
       ["<Tab>"] = {
-        function(cmp)
-          if not cmp.is_menu_visible() then
-            return
-          end
-
-          return cmp.select_and_accept({})
-        end,
-        "snippet_forward",
+        "accept",
         "fallback",
       },
-      ["<S-Tab>"] = { "snippet_backward", "fallback" },
       ["<C-k>"] = { "select_prev", "fallback" },
       ["<C-j>"] = { "select_next", "fallback" },
-      ["<A-c>"] = {
-        -- DO NOT add "fallback" here!!!
-        -- It would cause the letter "c" to be inserted as well
-        function(cmp)
-          if cmp.is_menu_visible() then
-            cmp.cancel()
-          else
-            cmp.show()
-          end
-        end,
-      },
       ["<C-d>"] = { "scroll_documentation_down", "fallback" },
       ["<C-u>"] = { "scroll_documentation_up", "fallback" },
     },
@@ -131,3 +113,4 @@ return {
     },
   },
 }
+

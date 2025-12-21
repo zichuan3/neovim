@@ -1,41 +1,61 @@
-vim.o.foldcolumn = "0" -- '0' is not bad
-vim.o.foldlevel = 99 -- Using ufo provider need a large value, feel free to decrease the value
+-- Folding setup (keep your settings)
+vim.o.foldcolumn = "0"
+vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 vim.o.foldmethod = "expr"
 vim.o.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:]]
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
--- Source: https://www.reddit.com/r/neovim/comments/1fzn1zt/custom_fold_text_function_with_treesitter_syntax/
-local function fold_virt_text(result, start_text, lnum)
-  local text = ""
-  local hl
-  for i = 1, #start_text do
-    local char = start_text:sub(i, i)
-    local captured_highlights = vim.treesitter.get_captures_at_pos(0, lnum, i - 1)
-    local outmost_highlight = captured_highlights[#captured_highlights]
-    if outmost_highlight then
-      local new_hl = "@" .. outmost_highlight.capture
-      if new_hl ~= hl then
-        -- as soon as new hl appears, push substring with current hl to table
-        table.insert(result, { text, hl })
-        text = ""
-        hl = nil
+-- Optimized custom foldtext with correct TS highlighting
+_G.custom_foldtext = function()
+  local start_lnum = vim.v.foldstart          -- 1-based
+  local end_lnum = vim.v.foldend
+  local line_count = end_lnum - start_lnum    -- number of folded lines
+
+  local start_line = vim.fn.getline(start_lnum)
+  start_line = start_line:gsub("\t", string.rep(" ", vim.o.tabstop))
+
+  local result = {}
+  local current_text = ""
+  local current_hl = nil
+
+  -- Process each character
+  for i = 1, #start_line do
+    local char = start_line:sub(i, i)
+    local captures = vim.treesitter.get_captures_at_pos(0, start_lnum - 1, i - 1)  -- 0-based
+
+    local new_hl = "@text"  -- default
+    if #captures > 0 then
+      -- Use the HIGHEST priority capture (first in list)
+      new_hl = "@" .. captures[1].capture
+    end
+
+    -- Flush when highlight changes
+    if new_hl ~= current_hl then
+      if current_text ~= "" then
+        table.insert(result, { current_text, current_hl })
       end
-      text = text .. char
-      hl = new_hl
+      current_text = char
+      current_hl = new_hl
     else
-      text = text .. char
+      current_text = current_text .. char
     end
   end
-  table.insert(result, { text, hl })
-end
-function _G.custom_foldtext()
-  local start_text = vim.fn.getline(vim.v.foldstart):gsub("\t", string.rep(" ", vim.o.tabstop))
-  local nline = vim.v.foldend - vim.v.foldstart
-  local result = {}
-  fold_virt_text(result, start_text, vim.v.foldstart - 1)
-  table.insert(result, { " ... ↙ " .. nline .. " lines", "DapBreakpointCondition" })
+
+  -- Flush remaining
+  if current_text ~= "" then
+    table.insert(result, { current_text, current_hl })
+  end
+
+  -- Append fold info with standard highlight
+  table.insert(result, { " ... ↙ " .. line_count .. " lines", "Comment" })
+
   return result
 end
+
 vim.opt.foldtext = "v:lua.custom_foldtext()"
+
+-- Optional: toggle fold
+vim.keymap.set("n", "<CR>", "za", { desc = "Toggle fold" })
+
