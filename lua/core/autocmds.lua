@@ -1,5 +1,6 @@
 -- [[ Basic Autocommands ]]
---  See `:help lua-guide-autocommands`
+
+
 -- shada
 vim.api.nvim_create_autocmd({ "CmdlineEnter", "CmdwinEnter" }, {
   once = true,
@@ -26,6 +27,7 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
     end
   end,
 })
+--  命令行窗口打开时自动进入插入模式
 vim.api.nvim_create_autocmd("CmdwinEnter", {
   callback = function()
     vim.cmd("startinsert")
@@ -34,8 +36,6 @@ vim.api.nvim_create_autocmd("CmdwinEnter", {
   end,
 })
 -- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
---  See `:help vim.highlight.on_yank()`
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking (copying) text",
   group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
@@ -44,7 +44,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
--- Restore cursor position
+-- 打开文件自动跳转到上次编辑位置，并展开折叠
 vim.api.nvim_create_autocmd({ "BufReadPost" }, {
   pattern = { "*" },
   callback = function()
@@ -58,7 +58,8 @@ vim.filetype.add({
     [".*"] = {
       function(path, buf)
         if vim.bo[buf].filetype ~= "bigfile" and path and vim.fn.getfsize(path) > vim.g.bigfile_size then
-          vim.opt.cursorline = false
+          vim.bo[buf].syntax = ""
+          vim.bo[buf].cursorline = false
           return "bigfile"
         else
           return nil
@@ -68,56 +69,25 @@ vim.filetype.add({
   },
 })
 
-local function augroup(name)
-  return vim.api.nvim_create_augroup("lazyvim_" .. name, { clear = true })
-end
-vim.api.nvim_create_autocmd({ "FileType" }, {
-  group = augroup("bigfile"),
-  pattern = "bigfile",
-  callback = function(ev)
-    vim.b.minianimate_disable = true
-    vim.schedule(function()
-      vim.bo[ev.buf].syntax = vim.filetype.match({ buf = ev.buf }) or ""
-    end)
-  end,
-})
-
-vim.api.nvim_create_autocmd({ "FileType" }, {
-  group = augroup("mdfile"),
-  pattern = "markdown",
-  callback = function()
-    vim.opt.conceallevel = 2
-  end,
-})
-
-vim.api.nvim_create_autocmd("TermOpen", {
-  pattern = "*",
-  callback = function()
-    vim.opt_local.number = false
-    vim.opt_local.relativenumber = false
-  end,
-})
-
-vim.api.nvim_create_augroup("IrreplaceableWindows", { clear = true })
-vim.api.nvim_create_autocmd("BufWinEnter", {
-  group = "IrreplaceableWindows",
-  pattern = "*",
-  callback = function()
-    local filetypes = { "OverseerList", "neo-tree" }
-    local buftypes = { "nofile", "terminal" }
-    if vim.tbl_contains(buftypes, vim.bo.buftype) and vim.tbl_contains(filetypes, vim.bo.filetype) then
-      vim.cmd("set winfixbuf")
-    end
-  end,
-})
-
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
-  group = augroup("auto_create_dir"),
+  group = vim.api.nvim_create_augroup("auto_create_dir",{clear = true}),
   callback = function(event)
-    if event.match:match("^%w%w+:[\\/][\\/]") then
+    local filename = event.match
+
+    -- 忽略空路径
+    if not filename or filename == "" then
       return
     end
-    local file = vim.uv.fs_realpath(event.match) or event.match
-    vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
+
+    -- 跳过 URI（如 git://, https://, scp:// 等）
+    if filename:find("://", 1, true) then
+      return
+    end
+
+    -- 获取绝对父目录路径
+    local dir = vim.fn.fnamemodify(filename, ":p:h")
+
+    -- 创建目录（递归）
+    vim.fn.mkdir(dir, "p")
   end,
 })

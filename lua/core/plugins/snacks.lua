@@ -105,13 +105,6 @@ return {
       desc = "[Snacks] Notification history",
     },
     {
-      "<leader>bd",
-      function()
-        require("snacks").bufdelete()
-      end,
-      desc = "Delete Buffer",
-    },
-    {
       "<leader>sq",
       function()
         Snacks.picker.qflist()

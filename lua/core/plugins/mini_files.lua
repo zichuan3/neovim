@@ -24,6 +24,12 @@ return {
     },
   },
   keys = {
-    { "<leader>e", "<cmd>:lua MiniFiles.open()<cr>", desc = "Open explorer" },
+    {
+      "<leader>e",
+      function()
+        require("mini.files").open(vim.api.nvim_buf_get_name(0),true)
+      end,
+      desc = "Open explorer",
+    },
   },
 }

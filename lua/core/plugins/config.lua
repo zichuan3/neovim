@@ -86,8 +86,8 @@ return {
       },
     },
   },
-  {
-    "OXY2DEV/markview.nvim",
-    ft = "markdown" -- 如果你决定延迟加载
-  },
+  -- {
+  --   "OXY2DEV/markview.nvim",
+  --   ft = "markdown" -- 如果你决定延迟加载
+  -- },
 }
