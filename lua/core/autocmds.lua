@@ -1,6 +1,5 @@
 -- [[ Basic Autocommands ]]
 
-
 -- shada
 vim.api.nvim_create_autocmd({ "CmdlineEnter", "CmdwinEnter" }, {
   once = true,

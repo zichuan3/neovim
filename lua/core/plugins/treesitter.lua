@@ -6,7 +6,7 @@ return {
   dependencies = { "hiphish/rainbow-delimiters.nvim" },
   event = { "BufReadPost", "BufNewFile" },
   opts = {
-    incremental_selection = {
+   incremental_selection = {
       enable = true,
       keymaps = {
         init_selection = "<CR>",

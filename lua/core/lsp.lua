@@ -38,8 +38,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end, "list_workspace_folders")
     -- Diagnostics
     nmap(
-      "<leader>ld",function()
-      local enabled = vim.b[buf].diagnostics_enabled
+      "<leader>ld", function()
+        local enabled = vim.b[buf].diagnostics_enabled
         if enabled == nil then enabled = true end
         vim.b[buf].diagnostics_enabled = not enabled
         vim.diagnostic.config({
@@ -51,15 +51,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
       end,
       "LSP: Toggle diagnostics display"
     )
-
     -- folding
-   if client and client.supports_method("textDocument/foldingRange") then
+    if client and client.supports_method("textDocument/foldingRange") then
       vim.wo.foldmethod = "expr"
       vim.wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
-    end 
-
+    end
     -- Inlay hint
-   if client and client.supports_method("textDocument/inlayHint") then
+    if client and client.supports_method("textDocument/inlayHint") then
       nmap("<leader>th", function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = buf }))
       end, "Toggle Inlay Hints")

@@ -10,7 +10,7 @@ require("conform").setup({
       else
         return { "isort", "black" }
       end
-    end, 
+    end,
     sh = { "shfmt" },
     bash = { "shfmt" },
     css = { "prettierd" },

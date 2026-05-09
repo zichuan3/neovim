@@ -2,7 +2,6 @@ local basic_keymaps = {
   -- 智能 j/k（支持 n/x/v）
   jump_down = { { "n", "x", "v" }, "j", 'v:count == 0 ? "gj" : "j"', { expr = true, desc = "Move cursor down" } },
   jump_up = { { "n", "x", "v" }, "k", 'v:count == 0 ? "gk" : "k"', { expr = true, desc = "Move cursor up" } },
-
   -- 窗口操作
 	new_window_right = { "n", "<leader>wv", "<cmd>vsplit<cr>", {} },
 	new_window_bottom = { "n", "<leader>ws", "<cmd>split<cr>", {} },
@@ -14,11 +13,9 @@ local basic_keymaps = {
 	resize_down = { "n", "<C-Down>", "<cmd>resize -2<cr>", {} },
 	resize_left = { "n", "<C-Left>", "<cmd>vertical resize -2<cr>", {} },
 	resize_right = { "n", "<C-Right>", "<cmd>vertical resize +2<cr>", {} },
-
   -- 缓冲区导航
 	buffer_next = { "n", "<S-l>", "<cmd>bnext<cr>", {} },
 	buffer_prev = { "n", "<S-h>", "<cmd>bprevious<cr>", {} },
-
   -- 行移动（Alt+j/k）
   move_line_down_n = { "n", "<A-j>", ":execute 'move .+' . v:count1<cr>==", { desc = "Move line down" } },
   move_line_up_n = { "n", "<A-k>", ":execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move line up" } },
@@ -30,10 +27,8 @@ local basic_keymaps = {
   -- 缩进
   indent_left = { "v", "<", "<gv", {} },
 	indent_right = { "v", ">", ">gv", {} },
-
   -- 黑洞寄存器，不复制粘贴
   black_hole_register = { { "n", "v" }, "\\", '"_' ,{}},
-
   -- insert 模式下，跳到行首行尾
   insert_home = { "i", "<C-a>", "<ESC>I", {} },
   insert_end = { "i", "<C-e>", "<ESC>A", {} },
@@ -48,7 +43,6 @@ local basic_keymaps = {
   -- 新行（Alt+o/O）
 	new_line_below = { "n", "<A-o>", "o<Esc>", {} },
 	new_line_above = { "n", "<A-O>", "O<Esc>", {} },
-
   -- 设置visual模式下p不作用
   disable_visual_past = { "v", "p", '"_dP', {} },
   disable_delete_register = { { "n", "v" }, "d", '"_d', {} },
