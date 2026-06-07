@@ -106,5 +106,4 @@ collectgarbage("setpause", 150)
 collectgarbage("setstepmul", 5000)
 
 -- 加载自定义折叠规则（如你已有）
-require("core.folding")
-require("core.autocmds")
+require("folding")

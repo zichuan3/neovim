@@ -15,6 +15,9 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
   callback = function()
     local dir = vim.fn.stdpath("data") .. "/shada/"
     local shada_dir = vim.uv.fs_scandir(dir)
+    if not shada_dir then
+      return
+    end
 
     local shada_temp = ""
     while shada_temp ~= nil do

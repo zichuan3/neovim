@@ -48,10 +48,6 @@ local basic_keymaps = {
   disable_delete_register = { { "n", "v" }, "d", '"_d', {} },
   show_lsp_document = { { "n", "i" }, "<C-K>", vim.lsp.buf.signature_help, { desc = "Signature Help" } },
 
-  -- coderunner
-  run_by_filetype = { "n", "<leader>rr", ":RunCode<cr>", { noremap = true, silent = false } },
-  run_the_project = { "n", "<leader>rp", ":RunProject<CR>", { noremap = true, silent = false } },
-
   -- undo = { { "n", "i", "v", "t", "c" }, "<C-z>", undo },
   visual_line = { "n", "V", "0v$" },
 }

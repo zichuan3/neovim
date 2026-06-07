@@ -1,24 +1,20 @@
-return {
-  "saghen/blink.cmp",
-  dependencies = { "rafamadriz/friendly-snippets", "folke/lazydev.nvim" },
-  event = { "InsertEnter", "CmdlineEnter" },
-  version = "*",
-  opts = {
+local M = {}
+
+function M.setup()
+  require("blink.cmp").setup({
     snippets = {
       preset = "default",
     },
     appearance = {
-      kind_icons = require("core.symbols"),
+      kind_icons = require("symbols"),
     },
     cmdline = {
       completion = {
-        -- 自动显示补全窗口，仅在输入命令时显示菜单，而搜索或使用其他输入菜单时则不显示
         menu = {
           auto_show = function()
             return vim.fn.getcmdtype() == ":"
           end,
         },
-        -- 不在当前行上显示所选项目的预览
         ghost_text = { enabled = true },
       },
       keymap = {
@@ -49,7 +45,7 @@ return {
       menu = {
         draw = {
           columns = {
-            { "label",    "label_description", gap = 1 },
+            { "label", "label_description", gap = 1 },
             { "kind_icon" },
           },
           treesitter = { "lsp" },
@@ -59,11 +55,9 @@ return {
     },
     enabled = function()
       local filetype_is_allowed = not vim.tbl_contains({ "grug-far", "TelescopePrompt" }, vim.bo.filetype)
-
       local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(0))
       local filesize_is_allowed = true
       if ok and stats then
-        ---@diagnostic disable-next-line: need-check-nil
         filesize_is_allowed = stats.size < 100 * 1024
       end
       return filetype_is_allowed and filesize_is_allowed
@@ -72,10 +66,7 @@ return {
       preset = "none",
       ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
       ["<C-e>"] = { "hide", "fallback" },
-      ["<Tab>"] = {
-        "accept",
-        "fallback",
-      },
+      ["<Tab>"] = { "accept", "fallback" },
       ["<C-k>"] = { "select_prev", "fallback" },
       ["<C-j>"] = { "select_next", "fallback" },
       ["<C-d>"] = { "scroll_documentation_down", "fallback" },
@@ -88,9 +79,8 @@ return {
           return { "buffer" }
         elseif cmdwin_type == ":" or cmdwin_type == "@" then
           return { "cmdline" }
-        else
-          return { "lazydev", "lsp", "path", "snippets", "buffer" }
         end
+        return { "lazydev", "lsp", "path", "snippets", "buffer" }
       end,
       providers = {
         lazydev = {
@@ -101,7 +91,7 @@ return {
         path = {
           score_offset = 95,
           opts = {
-            get_cwd = function(_)
+            get_cwd = function()
               return vim.fn.getcwd()
             end,
           },
@@ -111,5 +101,7 @@ return {
         },
       },
     },
-  },
-}
+  })
+end
+
+return M

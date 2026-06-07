@@ -1,8 +1,8 @@
-local symbols = require("core.symbols")
-return {
-  "mason-org/mason.nvim",
-  cmd = "Mason",
-  opts = {
+local M = {}
+
+function M.setup()
+  local symbols = require("symbols")
+  require("mason").setup({
     ui = {
       icons = {
         package_installed = symbols.Affirmative,
@@ -10,8 +10,7 @@ return {
         package_uninstalled = symbols.Negative,
       },
     },
-  },
-  config = function(_, opts)
-    require("mason").setup(opts)
-  end,
-}
+  })
+end
+
+return M

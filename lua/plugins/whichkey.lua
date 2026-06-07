@@ -1,7 +1,7 @@
-return {
-  "folke/which-key.nvim",
-  event = "VimEnter",
-  opts = {
+local M = {}
+
+function M.setup()
+  require("which-key").setup({
     icons = {
       mappings = false,
     },
@@ -18,9 +18,11 @@ return {
       { "<leader>r", group = "+run and replace" },
     },
     layout = {
-      spacing = 0, -- 减少分组之间的间距
-      align_type = "center", -- 内容居中对齐
+      spacing = 0,
+      align_type = "center",
     },
-    debounce = 100, -- 触发延迟 100ms
-  },
-}
+    debounce = 100,
+  })
+end
+
+return M
