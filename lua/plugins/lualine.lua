@@ -2,7 +2,7 @@ local M = {}
 
 function M.setup()
   require("lualine").setup({
-    theme = "onedark",
+    theme = "tokyonight_storm",
     sections = {
       lualine_a = { "mode" },
       lualine_b = { "branch", "diff", "diagnostics" },

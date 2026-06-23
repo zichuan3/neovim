@@ -20,16 +20,15 @@ local specs = {
   { src = "https://github.com/williamboman/mason.nvim.git", name = "mason.nvim", version = "cb8445f8ce85d957416c106b780efd51c6298f89" },
   { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim.git", name = "render-markdown.nvim", version = "3f3eea97b80839f629c951ca660ffd125bfa5b34" },
   { src = "https://github.com/nvim-lualine/lualine.nvim.git", name = "lualine.nvim", version = "131a558e13f9f28b15cd235557150ccb23f89286" },
-  { src = "https://github.com/folke/lazydev.nvim.git", name = "lazydev.nvim", version = "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d" },
   { src = "https://github.com/b0o/incline.nvim.git", name = "incline.nvim", version = "8b54c59bcb23366645ae10edca6edfb9d3a0853e" },
   { src = "https://github.com/MagicDuck/grug-far.nvim.git", name = "grug-far.nvim", version = "21790e59dd0109a92a70cb874dd002af186314f5" },
   { src = "https://github.com/stevearc/conform.nvim.git", name = "conform.nvim", version = "dca1a190aa85f9065979ef35802fb77131911106" },
   { src = "https://github.com/rafamadriz/friendly-snippets.git", name = "friendly-snippets", version = "6cd7280adead7f586db6fccbd15d2cac7e2188b9" },
-  { src = "https://github.com/saghen/blink.cmp.git", name = "blink.cmp", version = "78336bc89ee5365633bcf754d93df01678b5c08f" },
+  { src = "https://github.com/saghen/blink.cmp.git", name = "blink.cmp", version = "78336bc89ee5365633bcf754d93df01678b5c08f" }, -- pin to v1.x, do not upgrade to v2.x (breaking)
   { src = "https://github.com/CRAG666/code_runner.nvim.git", name = "code_runner.nvim", version = "eed10eb4953bc172d7652f30d289a4e575028a98" },
-  { src = "https://github.com/windwp/nvim-autopairs.git", name = "nvim-autopairs", version = "59bce2eef357189c3305e25bc6dd2d138c1683f5" },
   { src = "https://github.com/akinsho/toggleterm.nvim.git", name = "toggleterm.nvim", version = "50ea089fc548917cc3cc16b46a8211833b9e3c7c" },
   { src = "https://github.com/kylechui/nvim-surround.git", name = "nvim-surround", version = "61319d4bd1c5e336e197defa15bd104c51f0fb29" },
+  { src = "https://github.com/windwp/nvim-autopairs.git", name = "nvim-autopairs", version = "59bce2eef357189c3305e25bc6dd2d138c1683f5" },
 }
 
 local dependencies = {
@@ -40,7 +39,7 @@ local dependencies = {
   ["render-markdown.nvim"] = { "nvim-treesitter", "mini.nvim" },
   ["lualine.nvim"] = { "mini.icons" },
   ["conform.nvim"] = { "mason.nvim" },
-  ["blink.cmp"] = { "friendly-snippets", "lazydev.nvim" },
+  ["blink.cmp"] = { "friendly-snippets" },
 }
 
 local setups = {
@@ -92,9 +91,6 @@ local setups = {
   ["lualine.nvim"] = function()
     require("plugins.lualine").setup()
   end,
-  ["lazydev.nvim"] = function()
-    require("plugins.lazydev").setup()
-  end,
   ["incline.nvim"] = function()
     require("plugins.incline").setup()
   end,
@@ -120,11 +116,6 @@ local setups = {
       },
     })
   end,
-  ["nvim-autopairs"] = function()
-    require("nvim-autopairs").setup({
-      ignored_next_char = "[%w%.]",
-    })
-  end,
   ["toggleterm.nvim"] = function()
     require("toggleterm").setup({
       open_mapping = [[<C-\>]],
@@ -139,6 +130,9 @@ local setups = {
   end,
   ["nvim-surround"] = function()
     require("nvim-surround").setup()
+  end,
+  ["nvim-autopairs"] = function()
+    require("plugins.autopairs").setup()
   end,
 }
 
@@ -230,12 +224,11 @@ local function setup_deferred_plugins()
   on_event("VimEnter", "lualine.nvim")
   on_event("VimEnter", "noice.nvim")
   on_event("VimEnter", "nvim-surround")
+  on_event("InsertEnter", "nvim-autopairs")
   on_event("VimEnter", "multiple-cursors.nvim")
   on_event({ "BufReadPost", "BufNewFile" }, "nvim-treesitter")
   on_event("BufReadPre", "incline.nvim")
-  on_event("InsertEnter", "nvim-autopairs")
   on_event({ "InsertEnter", "CmdlineEnter" }, "blink.cmp")
-  on_filetype({ "lua" }, "lazydev.nvim")
 end
 
 local function setup_plugin_commands()

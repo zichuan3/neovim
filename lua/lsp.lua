@@ -41,20 +41,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
       "<leader>ld", function()
         local enabled = vim.b[buf].diagnostics_enabled
         if enabled == nil then enabled = true end
-        vim.b[buf].diagnostics_enabled = not enabled
+        local new_state = not enabled
+        vim.b[buf].diagnostics_enabled = new_state
         vim.diagnostic.config({
-          underline = enabled,
-          virtual_text = enabled,
-          signs = enabled,
-          update_in_insert = enabled,
+          underline = new_state,
+          virtual_text = new_state,
+          signs = new_state,
+          update_in_insert = new_state,
         })
       end,
       "LSP: Toggle diagnostics display"
     )
-    -- folding
+    -- folding（仅当 buffer 没有 TS parser 时才用 LSP foldexpr，避免覆盖 folding.lua 的 TS 折叠）
     if client and client.supports_method("textDocument/foldingRange") then
-      vim.wo.foldmethod = "expr"
-      vim.wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
+      if not pcall(vim.treesitter.get_parser, buf) then
+        vim.wo[buf].foldmethod = "expr"
+        vim.wo[buf].foldexpr = "v:lua.vim.lsp.foldexpr()"
+      end
     end
     -- Inlay hint
     if client and client.supports_method("textDocument/inlayHint") then

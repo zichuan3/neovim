@@ -1,8 +1,8 @@
 {
   "plugins": {
     "blink.cmp": {
-      "rev": "456d38d1cd3743926f329204c2340f3e7840aad6",
-      "src": "https://github.com/saghen/blink.cmp",
+      "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
+      "src": "https://github.com/saghen/blink.cmp.git",
       "version": "'78336bc89ee5365633bcf754d93df01678b5c08f'"
     },
     "code_runner.nvim": {

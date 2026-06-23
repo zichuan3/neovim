@@ -2,15 +2,8 @@ local M = {}
 
 function M.setup()
   require("nvim-treesitter").setup({
-    incremental_selection = {
-      enable = true,
-      keymaps = {
-        init_selection = "<CR>",
-        node_incremental = "<CR>",
-        node_decremental = "<BS>",
-        scope_incremental = "<TAB>",
-      },
-    },
+    -- incremental_selection 需要额外的 treesitter 选择模块（如 nvim-treesitter-objects），
+    -- 当前未安装相关依赖，先关闭以免按 <CR> 无效或报错。
     highlight = {
       enable = true,
       additional_vim_regex_highlighting = false,

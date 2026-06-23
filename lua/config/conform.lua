@@ -1,5 +1,11 @@
 require("conform").setup({
   notify_on_error = true,
+  default_format_opts = {
+    timeout_ms = 3000,
+    async = false, -- not recommended to change
+    quiet = false, -- not recommended to change
+    lsp_format = "fallback", -- not recommended to change
+  },
   formatters_by_ft = {
     c = { "clang_format" },
     cpp = { "clang_format" },
@@ -13,10 +19,13 @@ require("conform").setup({
     end,
     sh = { "shfmt" },
     bash = { "shfmt" },
-    css = { "prettierd" },
-    html = { "prettierd" },
-    json = { "prettierd" },
-    yaml = { "prettierd" },
-    javascript = { "prettierd","prettier", },
+    css = { "biome" },
+    html = { "biome" },
+    json = { "biome" },
+    yaml = { "biome" },
+    javascript = { "biome", },
+  },
+  formatters = {
+    injected = { options = { ignore_errors = true } },
   },
 })
