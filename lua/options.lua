@@ -4,12 +4,9 @@ vim.g.maplocalleader = " "
 
 -- 全局变量
 vim.g.have_nerd_font = true
-vim.g.markdown_folding = 1
-vim.g.simple_indicator_on = false
-vim.g.bigfile_size = 1024 * 1024 * 1.5 -- 1.5 MB
 
--- 编码与语言（确保 UTF-8）
-vim.cmd("language en_US.UTF-8")
+-- 编码与语言（确保 UTF-8；Windows 上 locale 可能不可用，失败则忽略）
+pcall(vim.cmd, "language en_US.UTF-8")
 vim.g.encoding = "UTF-8"
 
 -- 使用局部引用提升性能和可读性
@@ -24,7 +21,7 @@ local options = {
   cursorline = true, -- 高亮当前行
   linebreak = true, -- 在单词边界换行（配合 wrap）
   breakindent = true, -- 折行时保持缩进对齐
-  wrap = true, -- 默认不软换行（适合代码；如需写 Markdown 可设为 true）
+  wrap = true, -- 默认软换行
 
   -- 缩进与 Tab（推荐 2 空格，更现代；可按需改为 4）
   tabstop = 2,
@@ -44,7 +41,7 @@ local options = {
   -- 文件与缓冲区
   autoread = true, -- 外部修改自动重载
   autowrite = true, -- 自动保存（配合插件如 conform.nvim）
-  autochdir = true, -- 随文件更改当前地址
+  autochdir = false, -- 禁用自动改变 cwd（避免与 picker、grug-far 冲突）
   hidden = true, -- 切换 buffer 不强制保存
   swapfile = false, -- 禁用交换文件
   backup = false, -- 禁用备份
@@ -98,10 +95,7 @@ end
 -- local win_height = vim.fn.winheight(0)
 -- opt.scrolloff = math.floor((win_height - 1) / 2)
 
--- 启用语法高亮（⚠️ 第二段错误地关闭了它，这里纠正）
--- vim.cmd("syntax on")
-
--- （可选）性能调优：减少 GC 频率（适合大项目）
+-- 性能调优：减少 GC 频率（适合大项目）
 collectgarbage("setpause", 150)
 collectgarbage("setstepmul", 5000)
 
