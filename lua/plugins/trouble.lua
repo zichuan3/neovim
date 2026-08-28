@@ -1,13 +1,22 @@
-local M = {}
-
-function M.setup()
-  require("trouble").setup({
-    modes = {
-      lsp = {
-        win = { position = "right" },
+return {
+  {
+    "folke/trouble.nvim",
+    cmd = "Trouble",
+    keys = {
+      {
+        "<leader>lt",
+        function()
+          require("trouble").toggle("diagnostics focus=true")
+        end,
+        desc = "Trouble toggle",
       },
     },
-  })
-end
-
-return M
+    opts = {
+      modes = {
+        lsp = {
+          win = { position = "right" },
+        },
+      },
+    },
+  },
+}

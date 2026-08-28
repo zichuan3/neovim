@@ -1,34 +1,5 @@
 -- [[ Basic Autocommands ]]
 
--- shada
-vim.api.nvim_create_autocmd({ "CmdlineEnter", "CmdwinEnter" }, {
-  once = true,
-  callback = function()
-    local shada = vim.fn.stdpath("state") .. "/shada/main.shada"
-    vim.o.shadafile = shada
-    vim.cmd("rshada! " .. shada)
-  end,
-})
-local remove_shada_tmp_group = vim.api.nvim_create_augroup("RemoveShadaTmp", { clear = true })
-vim.api.nvim_create_autocmd("VimLeavePre", {
-  group = remove_shada_tmp_group,
-  callback = function()
-    local dir = vim.fn.stdpath("data") .. "/shada/"
-    local shada_dir = vim.uv.fs_scandir(dir)
-    if not shada_dir then
-      return
-    end
-
-    local shada_temp = ""
-    while shada_temp ~= nil do
-      if string.find(shada_temp, ".tmp.") then
-        local full_path = dir .. shada_temp
-        os.remove(full_path)
-      end
-      shada_temp = vim.uv.fs_scandir_next(shada_dir)
-    end
-  end,
-})
 --  命令行窗口打开时自动进入插入模式
 vim.api.nvim_create_autocmd("CmdwinEnter", {
   callback = function()
@@ -42,7 +13,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking (copying) text",
   group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
 })
 
@@ -54,23 +25,21 @@ vim.api.nvim_create_autocmd({ "BufReadPost" }, {
   end,
 })
 
--- Big file
-vim.filetype.add({
-  pattern = {
-    [".*"] = {
-      function(path, buf)
-        if vim.bo[buf].filetype ~= "bigfile" and path and vim.fn.getfsize(path) > vim.g.bigfile_size then
-          vim.bo[buf].syntax = ""
-          vim.bo[buf].cursorline = false
-          return "bigfile"
-        else
-          return nil
-        end
-      end,
-    },
-  },
-})
+-- Big file: 交由 snacks.bigfile 处理（自动禁用 LSP/treesitter 等）
 
+vim.api.nvim_create_user_command("BlinkBuild", function()
+  local path = vim.fn.stdpath("data") .. "/lazy/blink.cmp"
+  vim.fn.jobstart({ "cargo", "build", "--release" }, {
+    cwd = path,
+    on_exit = function(_, code)
+      if code == 0 then
+        vim.notify("blink.cmp built successfully!", vim.log.levels.INFO)
+      else
+        vim.notify("blink.cmp build failed!", vim.log.levels.ERROR)
+      end
+    end,
+  })
+end, {})
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
   group = vim.api.nvim_create_augroup("auto_create_dir",{clear = true}),
   callback = function(event)
@@ -89,7 +58,9 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     -- 获取绝对父目录路径
     local dir = vim.fn.fnamemodify(filename, ":p:h")
 
-    -- 创建目录（递归）
-    vim.fn.mkdir(dir, "p")
+    -- 目录不存在时才创建（递归）
+    if vim.fn.isdirectory(dir) == 0 then
+      vim.fn.mkdir(dir, "p")
+    end
   end,
 })

@@ -1,7 +1,10 @@
-local M = {}
-
-function M.setup()
-  require("mini.tabline").setup()
-end
-
-return M
+return {
+  {
+    "echasnovski/mini.tabline",
+    event = "VeryLazy",
+    dependencies = { "echasnovski/mini.icons" },
+    config = function()
+      require("mini.tabline").setup()
+    end,
+  },
+}

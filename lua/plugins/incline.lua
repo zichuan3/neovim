@@ -1,7 +1,9 @@
-local M = {}
-
-function M.setup()
-  require("incline").setup()
-end
-
-return M
+return {
+  {
+    "b0o/incline.nvim",
+    event = "BufReadPre",
+    config = function()
+      require("incline").setup()
+    end,
+  },
+}

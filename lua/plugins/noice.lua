@@ -1,42 +1,67 @@
-local M = {}
-
-function M.setup()
-  require("noice").setup({
-    lsp = {
-      override = {
-        ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-        ["vim.lsp.util.stylize_markdown"] = true,
-        ["cmp.entry.get_documentation"] = true,
-      },
-    },
-    notify = {
-      enabled = false,
-    },
-    popupmenu = {
-      enabled = false,
-    },
-    routes = {
+return {
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    dependencies = { "MunifTanjim/nui.nvim" },
+    keys = {
       {
-        filter = {
-          event = "msg_show",
-          any = {
-            { find = "%d+L, %d+B" },
-            { find = "; after #%d+" },
-            { find = "; before #%d+" },
-            { find = "E121: Undefined variable" },
-            { find = "No information available" },
-          },
-        },
-        view = "mini",
+        "<S-Enter>",
+        function()
+          require("noice").redirect(vim.fn.getcmdline())
+        end,
+        mode = "c",
+        desc = "Redirect Cmdline",
       },
-      { filter = { event = "msg_show", kind = "" }, opts = { skip = true } },
+      {
+        "<leader>nl",
+        function()
+          require("noice").cmd("last")
+        end,
+        desc = "Noice Last Message",
+      },
+      {
+        "<leader>nd",
+        function()
+          require("noice").cmd("dismiss")
+        end,
+        desc = "clear all notice",
+      },
     },
-    presets = {
-      bottom_search = true,
-      command_palette = true,
-      long_message_to_split = true,
+    opts = {
+      lsp = {
+        override = {
+          ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+          ["vim.lsp.util.stylize_markdown"] = true,
+          ["cmp.entry.get_documentation"] = true,
+        },
+      },
+      notify = {
+        enabled = false,
+      },
+      popupmenu = {
+        enabled = false,
+      },
+      routes = {
+        {
+          filter = {
+            event = "msg_show",
+            any = {
+              { find = "%d+L, %d+B" },
+              { find = "; after #%d+" },
+              { find = "; before #%d+" },
+              { find = "E121: Undefined variable" },
+              { find = "No information available" },
+            },
+          },
+          view = "mini",
+        },
+        { filter = { event = "msg_show", kind = "" }, opts = { skip = true } },
+      },
+      presets = {
+        bottom_search = true,
+        command_palette = true,
+        long_message_to_split = true,
+      },
     },
-  })
-end
-
-return M
+  },
+}
