@@ -5,8 +5,12 @@ vim.g.maplocalleader = " "
 -- 全局变量
 vim.g.have_nerd_font = true
 
--- 编码与语言（确保 UTF-8；Windows 上 locale 可能不可用，失败则忽略）
-pcall(vim.cmd, "language en_US.UTF-8")
+-- 编码与语言（确保 UTF-8；Windows 没有 POSIX locale，回退到 messages en_US）
+if vim.fn.has("win32") == 1 then
+  vim.cmd("language messages en_US")
+else
+  vim.cmd("language en_US.UTF-8")
+end
 vim.g.encoding = "UTF-8"
 
 -- 使用局部引用提升性能和可读性
@@ -35,13 +39,13 @@ local options = {
   smartcase = true, -- 含大写则区分大小写
   hlsearch = false, -- 不高亮搜索结果（清爽）
 
-  -- 剪贴板
-  clipboard = "unnamedplus", -- 与系统剪贴板同步
+  -- 剪贴板（Windows 用 unnamed，其他平台用 unnamedplus）
+  clipboard = vim.fn.has("win32") == 1 and "unnamed" or "unnamedplus",
 
   -- 文件与缓冲区
   autoread = true, -- 外部修改自动重载
   autowrite = true, -- 自动保存（配合插件如 conform.nvim）
-  autochdir = false, -- 禁用自动改变 cwd（避免与 picker、grug-far 冲突）
+  autochdir = false, -- 禁用自动改变 cwd（避免与 picker、grug-far 冲突，并防破坏 LSP 的 root 推断）
   hidden = true, -- 切换 buffer 不强制保存
   swapfile = false, -- 禁用交换文件
   backup = false, -- 禁用备份

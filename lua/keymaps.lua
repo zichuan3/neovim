@@ -30,8 +30,8 @@ local basic_keymaps = {
   -- 黑洞寄存器，不复制粘贴
   black_hole_register = { { "n", "v" }, "\\", '"_' ,{}},
   -- insert 模式下，跳到行首行尾
-  insert_home = { "i", "<C-a>", "<ESC>I", {} },
-  insert_end = { "i", "<C-e>", "<ESC>A", {} },
+  insert_home = { "i", "<C-a>", "<ESC>I", { noremap = false } },
+  insert_end = { "i", "<C-e>", "<ESC>A", { noremap = false } },
 
   -- 命令行模式ctrl+a跳头部，ctrl+e跳尾部
   cmd_home = { "c", "<C-a>", "<Home>", {} },
@@ -41,11 +41,11 @@ local basic_keymaps = {
   normal_mode_in_terminal = { "t", "<Esc>", "<C-\\><C-n>" },
 
   -- 新行（Alt+o/O）
-	new_line_below = { "n", "<A-o>", "o<Esc>", {} },
-	new_line_above = { "n", "<A-O>", "O<Esc>", {} },
+	new_line_below = { "n", "<A-o>", "o<Esc>", { noremap = false } },
+	new_line_above = { "n", "<A-O>", "O<Esc>", { noremap = false } },
   -- 设置visual模式下p不作用
-  disable_visual_past = { "v", "p", '"_dP', {} },
-  disable_delete_register = { { "n", "v" }, "d", '"_d', {} },
+  disable_visual_past = { "v", "p", '"_dP', { noremap = false } },
+  disable_delete_register = { { "n", "v" }, "d", '"_d', { noremap = false } },
   show_lsp_document = { { "n", "i" }, "<C-K>", vim.lsp.buf.signature_help, { desc = "Signature Help" } },
 
   -- undo = { { "n", "i", "v", "t", "c" }, "<C-z>", undo },

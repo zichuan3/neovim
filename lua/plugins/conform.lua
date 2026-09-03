@@ -16,6 +16,12 @@ return {
     config = function()
       require("conform").setup({
         notify_on_error = true,
+        default_format_opts = {
+          timeout_ms = 3000,
+          async = false, -- not recommended to change
+          quiet = false, -- not recommended to change
+          lsp_format = "fallback", -- not recommended to change
+        },
         formatters_by_ft = {
           c = { "clang_format" },
           cpp = { "clang_format" },
@@ -34,6 +40,9 @@ return {
           json = { "prettierd" },
           yaml = { "prettierd" },
           javascript = { "prettierd", "prettier" },
+        },
+        formatters = {
+          injected = { options = { ignore_errors = true } },
         },
       })
     end,

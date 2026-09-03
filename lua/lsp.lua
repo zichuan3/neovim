@@ -53,9 +53,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
       end,
       "LSP: Toggle diagnostics display"
     )
-    -- 折叠统一由 folding.lua 的 treesitter foldexpr 处理（删除 LSP foldingRange 覆盖，
-    -- 避免与自定义 foldtext 的双轨冲突）
-
+    -- folding（仅当 buffer 没有 TS parser 时才用 LSP foldexpr，避免覆盖 folding.lua 的 TS 折叠）
+    if client and client:supports_method("textDocument/foldingRange") then
+      if not pcall(vim.treesitter.get_parser, buf) then
+        vim.wo.foldmethod = "expr"
+        vim.wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
+      end
+    end
     -- Inlay hint
     if client and client:supports_method("textDocument/inlayHint") then
       nmap("<leader>th", function()

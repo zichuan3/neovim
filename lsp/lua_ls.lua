@@ -34,10 +34,8 @@ return {
         checkThirdParty = false,
         library = {
           vim.env.VIMRUNTIME,
-          -- Depending on the usage, you might want to add additional paths
-          -- here.
-          -- '${3rd}/luv/library'
-          -- '${3rd}/busted/library'
+          -- Neovim 0.11+ 自带 vim API 类型，无需 lazydev。
+          "${3rd}/vim/lua",
         },
         -- Or pull in all of 'runtimepath'.
         -- NOTE: this is a lot slower and will cause issues when working on
@@ -49,13 +47,6 @@ return {
       },
     })
   end,
-  settings = {
-    Lua = {
-      workspace = {
-        library = vim.api.nvim_get_runtime_file("", true),
-      },
-    },
-  },
   cmd = { "lua-language-server" },
   filetypes = { "lua" },
 }
