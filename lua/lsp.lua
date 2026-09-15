@@ -3,13 +3,13 @@ vim.lsp.enable("clangd")
 vim.lsp.enable("ruff")
 vim.lsp.enable("pyright")
 vim.lsp.enable("ts_ls")
-vim.lsp.enable("eslint-lsp")
 vim.lsp.enable("bashls")
 vim.lsp.enable("cssls")
 vim.lsp.enable("html")
 vim.lsp.enable("json")
 vim.lsp.enable("marksman")
 vim.lsp.enable("quick-lint-ls")
+vim.lsp.enable("biome")
 
 -- 诊断符号（全局设置一次，无需在 LspAttach 中重复）
 vim.diagnostic.config({
@@ -55,7 +55,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     )
     -- folding（仅当 buffer 没有 TS parser 时才用 LSP foldexpr，避免覆盖 folding.lua 的 TS 折叠）
     if client and client:supports_method("textDocument/foldingRange") then
-      if not pcall(vim.treesitter.get_parser, buf) then
+      if not has_ts_parser(buf) then
         vim.wo.foldmethod = "expr"
         vim.wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
       end

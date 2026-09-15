@@ -77,7 +77,8 @@ return {
         cmdline = {
           enabled = true,
           completion = {
-            list = { selection = { preselect = false } },
+            -- 预选第一项，Tab 才能直接接受（preselect = false 时菜单开着但没有选中项，accept 不生效）
+            list = { selection = { preselect = true } },
             menu = {
               auto_show = function()
                 return vim.fn.getcmdtype() == ":"

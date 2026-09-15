@@ -12,7 +12,6 @@ return {
         desc = "Format buffer",
       },
     },
-    dependencies = { "williamboman/mason.nvim" },
     config = function()
       require("conform").setup({
         notify_on_error = true,
@@ -26,23 +25,24 @@ return {
           c = { "clang_format" },
           cpp = { "clang_format" },
           lua = { "stylua" },
-          python = function(bufnr)
-            if require("conform").get_formatter_info("ruff_format", bufnr).available then
-              return { "ruff_format" }
-            else
-              return { "isort", "black" }
-            end
-          end,
+          python = { "ruff_format" },
           sh = { "shfmt" },
           bash = { "shfmt" },
-          css = { "prettierd" },
-          html = { "prettierd" },
-          json = { "prettierd" },
-          yaml = { "prettierd" },
-          javascript = { "prettierd", "prettier" },
+          -- biome-check = format + lint fix + import 排序（biome 不支持 html/yaml，那两个仍走 prettier）
+          css = { "biome-check" },
+          html = { "prettierd", "prettier" },
+          json = { "biome-check" },
+          jsonc = { "biome-check" },
+          yaml = { "prettierd", "prettier" },
+          javascript = { "biome-check" },
+          javascriptreact = { "biome-check" },
+          typescript = { "biome-check" },
+          typescriptreact = { "biome-check" },
         },
         formatters = {
           injected = { options = { ignore_errors = true } },
+          -- biome 默认 tab 缩进，这里对齐你的编辑器设置（expandtab + shiftwidth=2）和 prettier 默认
+          ["biome-check"] = { append_args = { "--indent-style=space", "--indent-width=2" } },
         },
       })
     end,

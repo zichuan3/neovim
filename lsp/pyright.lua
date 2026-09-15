@@ -34,14 +34,9 @@ return {
   settings = {
     python = {
       analysis = {
-        -- 关闭Pyright的诊断，但保留类型检查
+        -- 关闭类型诊断（不报类型错），只保留补全 / 跳转 / hover；lint 交给 ruff
+        typeCheckingMode = "off",
         diagnosticMode = "openFilesOnly",
-        diagnosticSeverityOverrides = {
-          -- 关闭Pyright的静态分析诊断
-          ["Pyflakes"] = "none",
-          ["Pylint"] = "none",
-          ["TypeChecking"] = "information", -- 保留类型检查提示
-        },
         useLibraryCodeForTypes = false,
       },
     },
